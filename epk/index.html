@@ -130,8 +130,15 @@ section{padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--line)}
 .dl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,22px);display:grid;gap:12px;align-content:start}
 .dl h3{font-size:clamp(1.5rem,2.6vw,1.9rem)}
 .dl .d{font-family:var(--mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.dl audio{width:100%;height:40px}
-.dl .btn{justify-content:center;min-height:44px}
+.dl-top{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}
+.dl-top img{width:76px;height:76px;border-radius:8px;object-fit:cover;border:1px solid var(--line);background:var(--void)}
+.dl-top .tile{object-fit:contain;padding:10px}
+.dl-top h3{margin:2px 0;font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:1.1}
+.dl audio{display:block;width:100%;height:40px;color-scheme:dark;border-radius:8px;background:#0b0913;border:1px solid var(--line)}
+.dl audio::-webkit-media-controls-enclosure{border-radius:8px;background:#16121f}
+.dl audio::-webkit-media-controls-panel{background:#16121f}
+.dl-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.dl .btn{justify-content:center;min-height:44px;border-radius:8px}
 .dl.soon{border-style:dashed;border-color:rgba(95,220,236,.45);background:var(--cyan-soft)}
 .dl.soon .kicker{color:var(--cyan)}
 @media (max-width:860px){.dl-grid{grid-template-columns:1fr}}
@@ -412,25 +419,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p class="muted" style="margin-bottom:20px">Free for fans, press and radio. Download, play and share them.</p>
       <div class="dl-grid">
         <article class="dl">
-          <p class="kicker">Single / Nov 27, 2026</p>
-          <h3>All Night</h3>
-          <span class="d">MP3 / 5:05</span>
+          <div class="dl-top">
+            <img class="tile" src="img/logo.png" alt="End of Eternity logo" loading="lazy">
+            <div>
+              <p class="kicker">Single / Nov 27, 2026</p>
+              <h3>All Night</h3>
+              <span class="d">MP3 / 5:05</span>
+            </div>
+          </div>
           <audio controls preload="none" src="audio/End-of-Eternity-All-Night.mp3"></audio>
-          <a class="btn primary" href="audio/End-of-Eternity-All-Night.mp3" download>Download MP3</a>
+          <div class="dl-actions">
+            <a class="btn primary" href="audio/End-of-Eternity-All-Night.mp3" download>Download MP3</a>
+            <a class="btn" href="https://open.spotify.com/artist/4fytwDqPsQRU72VocGC0c2">Spotify</a>
+          </div>
         </article>
         <article class="dl">
-          <p class="kicker">Single / Oct 31, 2026</p>
-          <h3>Haunted Dreams</h3>
-          <span class="d">MP3 / 4:36</span>
+          <div class="dl-top">
+            <img src="img/haunted_dreams.jpg" alt="Haunted Dreams single cover" loading="lazy">
+            <div>
+              <p class="kicker">Single / Oct 31, 2026</p>
+              <h3>Haunted Dreams</h3>
+              <span class="d">MP3 / 4:36</span>
+            </div>
+          </div>
           <audio controls preload="none" src="audio/End-of-Eternity-Haunted-Dreams.mp3"></audio>
-          <a class="btn primary" href="audio/End-of-Eternity-Haunted-Dreams.mp3" download>Download MP3</a>
+          <div class="dl-actions">
+            <a class="btn primary" href="audio/End-of-Eternity-Haunted-Dreams.mp3" download>Download MP3</a>
+            <a class="btn" href="https://open.spotify.com/album/20zh2WqF6BoPTXHsBUjKjJ">Spotify</a>
+          </div>
         </article>
         <article class="dl">
-          <p class="kicker">Single / June 20, 2026</p>
-          <h3>Shallow End</h3>
-          <span class="d">MP3 / 4:07</span>
+          <div class="dl-top">
+            <img src="img/shallow_end.jpg" alt="Shallow End single cover" loading="lazy">
+            <div>
+              <p class="kicker">Single / June 20, 2026</p>
+              <h3>Shallow End</h3>
+              <span class="d">MP3 / 4:07</span>
+            </div>
+          </div>
           <audio controls preload="none" src="audio/End-of-Eternity-Shallow-End.mp3"></audio>
-          <a class="btn primary" href="audio/End-of-Eternity-Shallow-End.mp3" download>Download MP3</a>
+          <div class="dl-actions">
+            <a class="btn primary" href="audio/End-of-Eternity-Shallow-End.mp3" download>Download MP3</a>
+            <a class="btn" href="https://open.spotify.com/album/4bKsn7zsobV1m476SPSH8e">Spotify</a>
+          </div>
         </article>
       </div>
     </div>
