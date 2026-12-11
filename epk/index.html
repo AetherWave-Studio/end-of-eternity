@@ -110,6 +110,7 @@ section{padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--line)}
 .releases{display:grid;gap:20px}
 .release{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,40px);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px)}
 .release img{border-radius:8px;width:100%;aspect-ratio:1;object-fit:cover}
+.release img.logo-art{object-fit:contain;padding:12%;background:var(--void);border:1px solid var(--line)}
 .release .meta{display:grid;gap:14px;align-content:start}
 .kicker{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta)}
 .release h3{font-size:clamp(2rem,4vw,2.8rem)}
@@ -343,11 +344,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div class="releases">
         <article class="release">
+          <img class="logo-art" src="img/logo.png" alt="End of Eternity logo">
+          <div class="meta">
+            <p class="kicker">Single / November 27, 2026</p>
+            <h3>All Night</h3>
+            <p>The latest single, and the opening track of the self-titled album due April 2027.</p>
+            <div class="links">
+              <a href="https://open.spotify.com/artist/4fytwDqPsQRU72VocGC0c2">Spotify</a>
+              <a href="#downloads">Free MP3</a>
+            </div>
+          </div>
+        </article>
+        <article class="release">
           <img src="img/haunted_dreams.jpg" alt="Haunted Dreams single cover: a cloaked figure wading into a red sea under a blood moon">
           <div class="meta">
             <p class="kicker">Single / October 31, 2026</p>
             <h3>Haunted Dreams</h3>
-            <p>The latest single, from the sessions for the self-titled album.</p>
+            <p>A single from the sessions for the self-titled album.</p>
             <div class="links">
               <a href="https://open.spotify.com/album/20zh2WqF6BoPTXHsBUjKjJ">Spotify</a>
               <a href="https://music.apple.com/us/album/haunted-dreams-single/6828699066">Apple Music</a>
