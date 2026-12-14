@@ -118,6 +118,14 @@ section{padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--line)}
 .tracks li{counter-increment:t;display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.98rem}
 .tracks li::before{content:counter(t,decimal-leading-zero);font-family:var(--mono);font-size:.8rem;color:var(--muted);padding-top:2px}
 .tracks .d{font-family:var(--mono);font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tracks li.playable{grid-template-columns:2.2em 1fr auto auto;align-items:center;padding:4px 0}
+.tracks li.playable::before{padding-top:0}
+.tracks li.playable.on span:first-child{color:var(--cyan)}
+.play{appearance:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--void) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' d='M9 7l9 5-9 5z'/%3E%3C/svg%3E") center/20px no-repeat;cursor:pointer;padding:0}
+.play:hover{border-color:var(--cyan)}
+.play[aria-pressed="true"]{border-color:var(--cyan);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2306b6d4' d='M7 6h3.5v12H7zM13.5 6H17v12h-3.5z'/%3E%3C/svg%3E")}
+.track-bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;grid-column:2 / -1;margin-top:-2px}
+.track-bar i{display:block;height:100%;width:0;background:var(--cyan)}
 .links{display:flex;flex-wrap:wrap;gap:10px}
 .links a{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:8px 12px;color:var(--text)}
 .links a:hover{border-color:var(--cyan);color:var(--cyan)}
@@ -127,7 +135,7 @@ section{padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--line)}
 @media (max-width:760px){.release{grid-template-columns:1fr}.release img{max-width:340px}}
 
 /* free downloads */
-.dl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .dl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,22px);display:grid;gap:12px;align-content:start}
 .dl h3{font-size:clamp(1.5rem,2.6vw,1.9rem)}
 .dl .d{font-family:var(--mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -346,9 +354,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <article class="release">
           <img class="logo-art" src="img/logo.png" alt="End of Eternity logo">
           <div class="meta">
+            <p class="kicker">Single / December 13, 2026</p>
+            <h3>Neon Sky</h3>
+            <p>The latest single, and track two of the self-titled album due April 2027.</p>
+            <div class="links">
+              <a href="https://open.spotify.com/artist/4fytwDqPsQRU72VocGC0c2">Spotify</a>
+              <a href="#downloads">Free MP3</a>
+            </div>
+          </div>
+        </article>
+        <article class="release">
+          <img class="logo-art" src="img/logo.png" alt="End of Eternity logo">
+          <div class="meta">
             <p class="kicker">Single / November 27, 2026</p>
             <h3>All Night</h3>
-            <p>The latest single, and the opening track of the self-titled album due April 2027.</p>
+            <p>The opening track of the self-titled album due April 2027.</p>
             <div class="links">
               <a href="https://open.spotify.com/artist/4fytwDqPsQRU72VocGC0c2">Spotify</a>
               <a href="#downloads">Free MP3</a>
@@ -409,8 +429,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <p>The self-titled album. Target release April 20, 2027.</p>
           <p class="muted">Track list:</p>
           <ol class="tracks">
-            <li><span>All Night</span><span class="d"></span></li>
-            <li><span>Neon Sky</span><span class="d"></span></li>
+            <li class="playable"><span>All Night</span><span class="d">5:05</span><button class="play" type="button" aria-pressed="false" aria-label="Play All Night" data-src="audio/End-of-Eternity-All-Night.mp3"></button></li>
+            <li class="playable"><span>Neon Sky</span><span class="d">3:38</span><button class="play" type="button" aria-pressed="false" aria-label="Play Neon Sky" data-src="audio/End-of-Eternity-Neon-Sky.mp3"></button></li>
             <li><span>Siren Song</span><span class="d"></span></li>
             <li><span>Earth is Burning</span><span class="d"></span></li>
             <li><span>London's Bridge</span><span class="d"></span></li>
@@ -431,6 +451,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <p class="muted" style="margin-bottom:20px">Free for fans, press and radio. Download, play and share them.</p>
       <div class="dl-grid">
+        <article class="dl">
+          <div class="dl-top">
+            <img class="tile" src="img/logo.png" alt="End of Eternity logo" loading="lazy">
+            <div>
+              <p class="kicker">Single / Dec 13, 2026</p>
+              <h3>Neon Sky</h3>
+              <span class="d">MP3 / 3:38</span>
+            </div>
+          </div>
+          <audio controls preload="none" src="audio/End-of-Eternity-Neon-Sky.mp3"></audio>
+          <div class="dl-actions">
+            <a class="btn primary" href="audio/End-of-Eternity-Neon-Sky.mp3" download>Download MP3</a>
+            <a class="btn" href="https://open.spotify.com/artist/4fytwDqPsQRU72VocGC0c2">Spotify</a>
+          </div>
+        </article>
         <article class="dl">
           <div class="dl-top">
             <img class="tile" src="img/logo.png" alt="End of Eternity logo" loading="lazy">
@@ -736,6 +771,50 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </footer>
 
 <script>
+(function () {
+  var player = new Audio();
+  player.preload = 'none';
+  var current = null;
+  function all() { return Array.prototype.slice.call(document.querySelectorAll('audio, video')); }
+  function stopBtn(btn) {
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Play ' + btn.parentNode.firstElementChild.textContent);
+    btn.parentNode.classList.remove('on');
+  }
+  document.querySelectorAll('.play[data-src]').forEach(function (btn) {
+    var li = btn.parentNode;
+    var bar = document.createElement('div');
+    bar.className = 'track-bar';
+    bar.hidden = true;
+    bar.appendChild(document.createElement('i'));
+    li.appendChild(bar);
+    btn.addEventListener('click', function () {
+      if (current === btn && !player.paused) { player.pause(); return; }
+      if (current !== btn) {
+        if (current) { stopBtn(current); current.parentNode.querySelector('.track-bar').hidden = true; }
+        player.src = btn.getAttribute('data-src');
+        current = btn;
+      }
+      all().forEach(function (m) { m.pause(); });
+      player.play();
+    });
+  });
+  player.addEventListener('play', function () {
+    if (!current) return;
+    current.setAttribute('aria-pressed', 'true');
+    current.setAttribute('aria-label', 'Pause ' + current.parentNode.firstElementChild.textContent);
+    current.parentNode.classList.add('on');
+    current.parentNode.querySelector('.track-bar').hidden = false;
+  });
+  player.addEventListener('pause', function () { stopBtn(current); });
+  player.addEventListener('ended', function () { stopBtn(current); });
+  player.addEventListener('timeupdate', function () {
+    if (!current || !player.duration) return;
+    current.parentNode.querySelector('.track-bar i').style.width = (100 * player.currentTime / player.duration) + '%';
+  });
+  all().forEach(function (m) { m.addEventListener('play', function () { player.pause(); }); });
+})();
 document.querySelectorAll('[data-copy]').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var el = document.getElementById(btn.getAttribute('data-copy'));
