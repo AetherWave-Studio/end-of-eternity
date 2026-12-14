@@ -289,7 +289,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="fact"><dt>Sound</dt><dd>Gothic synth-rock / darkwave</dd></div>
         <div class="fact"><dt>Lineup</dt><dd>Vocals/synth, guitar, drums</dd></div>
         <div class="fact"><dt>Set length</dt><dd>45 to 55 min</dd></div>
-        <div class="fact"><dt>Latest</dt><dd>"Haunted Dreams" single, October 31, 2026</dd></div>
+        <div class="fact"><dt>Latest</dt><dd data-latest>"Neon Sky" single, December 13, 2026</dd></div>
         <div class="fact"><dt>Album</dt><dd>Year Zero</dd></div>
       </dl>
     </div>
@@ -306,12 +306,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <p class="pull">"Synth echoes of the past from the future."<small>Forged in the Colorado music scene</small></p>
           <p>End of Eternity is a Denver trio that plays gothic synth-rock: romantic darkwave melody over driving drums, atmospheric synths and soaring guitar. The songs are about love, loss, hope and resilience, and the show is built to match them, with lasers, moving lights and a video wall that gives every song its own world.</p>
           <p>Crow sings and plays synths. Drew Froehlich plays guitar and engineers the band's studio. John "JJ" Jouaneh is on drums. The three met through the Zen Lounge Podcast, which interviewed Crow's band AngelFlesh around 2014 and started a long musical correspondence with Drew and JJ of Zen Conspiracy. They formed End of Eternity in October 2023.</p>
-          <p>Their debut album <strong>Year Zero</strong> arrived in March 2024, followed by the singles <strong>"Shallow End"</strong> and <strong>"Haunted Dreams"</strong>, all written and recorded in the band's own studio. In 2025 and 2026 they worked the Front Range club circuit, from Moe's in Englewood and the Trailside Saloon to Your Mom's House, The Rickhouse and Lost Lake in Denver, adding livestreamed sets along the way. The self-titled album is next, due April 20, 2027.</p>
+          <p>Their debut album <strong>Year Zero</strong> arrived in March 2024, followed by the singles <strong>"Shallow End"</strong> and <strong>"Haunted Dreams"</strong>, all written and recorded in the band's own studio. <strong>"All Night"</strong> (November 2026) and <strong>"Neon Sky"</strong> (December 2026), the first two tracks of the self-titled album, came next. In 2025 and 2026 they worked the Front Range club circuit, from Moe's in Englewood and the Trailside Saloon to Your Mom's House, The Rickhouse and Lost Lake in Denver, adding livestreamed sets along the way. The self-titled album is next, due April 20, 2027.</p>
         </div>
         <div class="bio-side">
           <div class="short-bio">
             <div class="row"><span class="kicker">Short bio</span><button class="copy-btn" type="button" data-copy="shortbio">Copy</button></div>
-            <p id="shortbio">End of Eternity is a Denver gothic synth-rock trio: vocalist and synth player Crow, guitarist Drew Froehlich and drummer John "JJ" Jouaneh. Romantic darkwave melody meets driving rock, staged inside a full show of lasers, moving lights and a synced video wall. Debut album: Year Zero (2024). Singles: "Shallow End" and "Haunted Dreams." Self-titled album due April 2027.</p>
+            <p id="shortbio">End of Eternity is a Denver gothic synth-rock trio: vocalist and synth player Crow, guitarist Drew Froehlich and drummer John "JJ" Jouaneh. Romantic darkwave melody meets driving rock, staged inside a full show of lasers, moving lights and a synced video wall. Debut album: Year Zero (2024). Singles: "Shallow End," "Haunted Dreams," "All Night" and "Neon Sky." Self-titled album due April 2027.</p>
           </div>
           <img src="img/promo_trio.jpg" alt="The three members of End of Eternity posed in front of a cyan digital backdrop with the band logo">
           <p class="muted" style="font-size:.95rem">Influences and for fans of: Gunship, Depeche Mode, The Cure, Type O Negative, Nine Inch Nails, Def Leppard</p>
@@ -771,6 +771,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </footer>
 
 <script>
+/* The Latest fact reads the newest release card (the first in #music), so it
+   cannot go stale again: add a release card on top and the fact follows. */
+(function () {
+  var dd = document.querySelector('[data-latest]');
+  var card = document.querySelector('.releases .release');
+  if (!dd || !card) return;
+  var k = card.querySelector('.kicker'), h = card.querySelector('h3');
+  if (!k || !h) return;
+  var parts = k.textContent.split('/');
+  if (parts.length < 2) return;
+  dd.textContent = '"' + h.textContent.trim() + '" ' + parts[0].trim().toLowerCase() + ', ' + parts.slice(1).join('/').trim();
+})();
 (function () {
   var player = new Audio();
   player.preload = 'none';
